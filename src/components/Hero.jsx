@@ -1,3 +1,5 @@
+import heroImg from '../assets/images/IMG_0520.JPEG'
+
 export default function Hero() {
   return (
     <section id="hero" style={{ background: '#ECE4D2', padding: 'clamp(72px,11vw,140px) 26px clamp(40px,6vw,70px)' }}>
@@ -23,8 +25,8 @@ export default function Hero() {
           <a href="#activities" className="btn-outline">See What We Do</a>
         </div>
       </div>
-      <div className="placeholder-img" style={{ maxWidth: 1180, margin: 'clamp(48px,7vw,84px) auto 0', aspectRatio: '21/8' }}>
-        <span>[ wide hero photo — men on the trail ]</span>
+      <div style={{ maxWidth: 1180, margin: 'clamp(48px,7vw,84px) auto 0', aspectRatio: '21/8', borderRadius: 3, overflow: 'hidden', border: '1px solid rgba(35,42,28,0.12)' }}>
+        <img src={heroImg} alt="The brethren on the trail" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 30%', display: 'block' }} />
       </div>
     </section>
   )

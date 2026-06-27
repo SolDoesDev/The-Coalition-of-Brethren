@@ -1,10 +1,16 @@
+import img0136 from '../assets/images/IMG_0136.JPEG'
+import img0139 from '../assets/images/IMG_0139.JPEG'
+import img0148 from '../assets/images/IMG_0148.JPEG'
+import img0516 from '../assets/images/IMG_0516.JPEG'
+import img0521 from '../assets/images/IMG_0521.JPEG'
+
 const SHOTS = [
-  'Summit, Cedar Ridge',
-  'Friday night court',
-  'The long table',
-  'Range morning',
-  'Campfire & coffee',
-  'Moving day, the Diaz home',
+  { label: 'Winter hike, the crew', img: img0136 },
+  { label: 'High desert morning', img: img0139 },
+  { label: 'Up the canyon', img: img0148 },
+  { label: 'Summit, summer', img: img0516 },
+  { label: 'Alpine lake', img: img0521 },
+  { label: 'More to come…', img: null },
 ]
 
 export default function Gallery() {
@@ -20,11 +26,15 @@ export default function Gallery() {
           </h2>
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(250px,1fr))', gap: 14 }}>
-          {SHOTS.map(label => (
+          {SHOTS.map(({ label, img }) => (
             <div key={label} className="gallery-thumb">
-              <div className="placeholder-img">
-                <span>[ photo ]</span>
-              </div>
+              {img ? (
+                <img src={img} alt={label} style={{ width: '100%', aspectRatio: '4/3', objectFit: 'cover', display: 'block' }} />
+              ) : (
+                <div className="placeholder-img" style={{ aspectRatio: '4/3' }}>
+                  <span>[ photo ]</span>
+                </div>
+              )}
               <div style={{ background: '#F4EEDF', padding: '13px 16px', fontFamily: "'EB Garamond', serif", fontStyle: 'italic', fontSize: 16, color: '#6E5639' }}>
                 {label}
               </div>

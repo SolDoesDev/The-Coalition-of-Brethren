@@ -1,3 +1,5 @@
+import aboutImg from '../assets/images/IMG_0143.JPEG'
+
 export default function About() {
   return (
     <section id="about" style={{ background: '#ECE4D2', padding: 'clamp(80px,11vw,140px) 26px' }}>
@@ -28,8 +30,8 @@ export default function About() {
             ))}
           </div>
         </div>
-        <div className="placeholder-img" style={{ aspectRatio: '4/5', padding: 20 }}>
-          <span>[ portrait — the brethren together ]</span>
+        <div style={{ aspectRatio: '4/5', borderRadius: 3, overflow: 'hidden', border: '1px solid rgba(35,42,28,0.12)' }}>
+          <img src={aboutImg} alt="The brethren together" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center top', display: 'block' }} />
         </div>
       </div>
     </section>
