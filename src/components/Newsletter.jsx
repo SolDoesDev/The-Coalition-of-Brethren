@@ -6,7 +6,23 @@ export default function Newsletter() {
 
   const handleSubmit = (e) => {
     e.preventDefault()
-    if (email.trim()) setSubscribed(true)
+    if (!email.trim()) return
+
+    // POST to Substack in a new tab — no API key needed, works on static hosting
+    const form = document.createElement('form')
+    form.action = 'https://thecoalitionofbrethren.substack.com/api/v1/free'
+    form.method = 'post'
+    form.target = '_blank'
+    const input = document.createElement('input')
+    input.type = 'hidden'
+    input.name = 'email'
+    input.value = email.trim()
+    form.appendChild(input)
+    document.body.appendChild(form)
+    form.submit()
+    document.body.removeChild(form)
+
+    setSubscribed(true)
   }
 
   return (
@@ -35,7 +51,7 @@ export default function Newsletter() {
           </form>
         ) : (
           <p style={{ fontFamily: "'EB Garamond', serif", fontStyle: 'italic', fontSize: 20, color: '#2C3826', margin: 0 }}>
-            You're on the list — watch your inbox. 🤝
+            Check your inbox to confirm — then you're in. 🤝
           </p>
         )}
       </div>
