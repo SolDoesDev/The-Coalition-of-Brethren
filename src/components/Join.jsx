@@ -5,10 +5,29 @@ export default function Join() {
   const [contact, setContact] = useState('')
   const [msg, setMsg] = useState('')
   const [sent, setSent] = useState(false)
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState(null)
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
-    setSent(true)
+    setLoading(true)
+    setError(null)
+    try {
+      const res = await fetch('https://formspree.io/f/xdarzndl', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ name, contact, message: msg }),
+      })
+      if (res.ok) {
+        setSent(true)
+      } else {
+        setError('Something went wrong — please try again.')
+      }
+    } catch {
+      setError('Something went wrong — please try again.')
+    } finally {
+      setLoading(false)
+    }
   }
 
   return (
@@ -74,7 +93,12 @@ export default function Join() {
                   className="contact-input"
                 />
               </label>
-              <button type="submit" className="btn-send">Send My Hello</button>
+              {error && (
+                <p style={{ fontSize: 15, color: '#E07B6A', margin: 0 }}>{error}</p>
+              )}
+              <button type="submit" className="btn-send" disabled={loading}>
+                {loading ? 'Sending…' : 'Send My Hello'}
+              </button>
             </form>
           ) : (
             <div style={{ textAlign: 'center', padding: '30px 10px' }}>
