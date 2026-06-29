@@ -1,4 +1,4 @@
-import heroImg from '../assets/images/IMG_0520.JPEG'
+import heroImg from '../assets/images/IMG_0520.webp'
 
 export default function Hero() {
   return (

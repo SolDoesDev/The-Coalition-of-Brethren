@@ -1,4 +1,4 @@
-import aboutImg from '../assets/images/IMG_0143.JPEG'
+import aboutImg from '../assets/images/IMG_0143.webp'
 
 export default function About() {
   return (
