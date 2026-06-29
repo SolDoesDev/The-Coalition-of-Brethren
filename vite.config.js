@@ -4,4 +4,5 @@ import react from '@vitejs/plugin-react'
 export default defineConfig({
   plugins: [react()],
   assetsInclude: ['**/*.JPEG'],
+  base: '/The-Coalition-of-Brethren/',
 })
