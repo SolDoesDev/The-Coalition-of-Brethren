@@ -5,7 +5,6 @@ const NAV_LINKS = [
   { label: 'Our Story', href: '#about' },
   { label: 'What We Do', href: '#activities' },
   { label: 'Gatherings', href: '#events' },
-  { label: 'Join', href: '#join' },
 ]
 
 export default function Nav() {
