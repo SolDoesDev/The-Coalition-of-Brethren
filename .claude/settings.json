@@ -5,7 +5,12 @@
       "Bash(npm uninstall *)",
       "Bash(node scripts/optimize-images.js)",
       "Bash(ls -la IMG_0136.webp IMG_0520.webp)",
-      "Bash(file IMG_0136.webp IMG_0520.webp)"
+      "Bash(file IMG_0136.webp IMG_0520.webp)",
+      "Bash(mkdir -p \".github/workflows\")",
+      "Bash(git push *)"
+    ],
+    "additionalDirectories": [
+      "C:\\Users\\ndcvl\\OneDrive\\Documents\\Dev Projects\\The-Coalition-of-Brethren\\.github"
     ]
   }
 }
