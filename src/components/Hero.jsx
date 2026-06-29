@@ -15,18 +15,21 @@ export default function Hero() {
           The Coalition<br />of Brethren
         </h1>
         <p style={{ fontFamily: "'EB Garamond', serif", fontStyle: 'italic', fontSize: 'clamp(20px,2.6vw,28px)', color: '#6E5639', margin: '24px 0 0', lineHeight: 1.4 }}>
-          Where men gather to have fun with God.
+          Where Men Gather Together to Have Fun with God.
         </p>
         <p style={{ fontSize: 'clamp(17px,2vw,20px)', lineHeight: 1.75, color: '#54503D', maxWidth: 620, margin: '30px 0 0' }}>
-          We're a fellowship of young men in the neighborhood who believe the Christian life was never meant to be lived alone. We hike, we shoot, we share meals, we play — and in the ordinary fun of it, we draw nearer to God and to one another.
+          We're a fellowship of young men in the neighborhood pursuing Christ together. 
+          We believe the Christian life isn't meant to be lived in isolation, so we hike, 
+          we share meals, we laugh, and we build lasting friendships that strengthen our 
+          faith and sharpen one another.
         </p>
         <div className="hero-ctas" style={{ display: 'flex', flexWrap: 'wrap', gap: 14, justifyContent: 'center', marginTop: 38 }}>
           <a href="#join" className="btn-primary">Join the Brethren</a>
           <a href="#activities" className="btn-outline">See What We Do</a>
         </div>
       </div>
-      <div style={{ maxWidth: 1180, margin: 'clamp(48px,7vw,84px) auto 0', aspectRatio: '21/8', borderRadius: 3, overflow: 'hidden', border: '1px solid rgba(35,42,28,0.12)' }}>
-        <img src={heroImg} alt="The brethren on the trail" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 30%', display: 'block' }} />
+      <div style={{ maxWidth: 600, margin: 'clamp(48px,7vw,84px) auto 0', borderRadius: 3, overflow: 'hidden', border: '1px solid rgba(35,42,28,0.12)' }}>
+        <img src={heroImg} alt="The brethren on the trail" style={{ width: '100%', height: 'auto', display: 'block' }} />
       </div>
     </section>
   )

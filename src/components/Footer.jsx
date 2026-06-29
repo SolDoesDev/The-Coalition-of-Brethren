@@ -22,7 +22,7 @@ export default function Footer() {
               </span>
             </div>
             <p style={{ fontFamily: "'EB Garamond', serif", fontStyle: 'italic', fontSize: 17, lineHeight: 1.6, color: '#8C9379', margin: 0 }}>
-              Where men gather to have fun with God.
+              Where Men Gather Together to Have Fun with God.
             </p>
           </div>
           <nav style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>

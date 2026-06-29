@@ -12,10 +12,13 @@ export default function About() {
             It began with a few men and a standing invitation.
           </h2>
           <p style={{ fontSize: 19, lineHeight: 1.8, color: '#54503D', margin: '0 0 18px' }}>
-            There's no shortage of men who feel the weight of going it alone — long on responsibility, short on real friendship. We started The Coalition of Brethren to change that, one ordinary gathering at a time.
+            There's no shortage of men who feel the weight of going it alone, long on responsibility, 
+            and short on real friendship. We started The Coalition of Brethren to change that, one 
+            ordinary gathering at a time.
           </p>
           <p style={{ fontSize: 19, lineHeight: 1.8, color: '#54503D', margin: 0 }}>
-            No dues, no pressure, no posturing. Just an open chair, a full week of things to do, and a God who meets us in the middle of all of it. Come once and you'll see — you already belong here.
+            No dues, no pressure, no posturing. Just an open chair, a full week of things to do, and a God who meets 
+            us in the middle of all of it. Come once and you'll see that you already belong here.
           </p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 30, marginTop: 36 }}>
             {[

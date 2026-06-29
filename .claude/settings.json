@@ -3,7 +3,9 @@
     "allow": [
       "Bash(git commit -m ' *)",
       "Bash(npm uninstall *)",
-      "Bash(node scripts/optimize-images.js)"
+      "Bash(node scripts/optimize-images.js)",
+      "Bash(ls -la IMG_0136.webp IMG_0520.webp)",
+      "Bash(file IMG_0136.webp IMG_0520.webp)"
     ]
   }
 }

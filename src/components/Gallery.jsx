@@ -5,7 +5,7 @@ import img0516 from '../assets/images/IMG_0516.webp'
 import img0521 from '../assets/images/IMG_0521.webp'
 
 const SHOTS = [
-  { label: 'Winter hike, the crew', img: img0136 },
+  { label: 'Winter hike, the crew', img: img0136, fit: 'contain' },
   { label: 'High desert morning', img: img0139 },
   { label: 'Up the canyon', img: img0148 },
   { label: 'Summit, summer', img: img0516 },
@@ -26,10 +26,20 @@ export default function Gallery() {
           </h2>
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(250px,1fr))', gap: 14 }}>
-          {SHOTS.map(({ label, img }) => (
+          {SHOTS.map(({ label, img, fit }) => (
             <div key={label} className="gallery-thumb">
               {img ? (
-                <img src={img} alt={label} style={{ width: '100%', aspectRatio: '4/3', objectFit: 'cover', display: 'block' }} />
+                <img
+                  src={img}
+                  alt={label}
+                  style={{
+                    width: '100%',
+                    aspectRatio: '4/3',
+                    objectFit: fit || 'cover',
+                    background: fit === 'contain' ? '#232A1C' : undefined,
+                    display: 'block',
+                  }}
+                />
               ) : (
                 <div className="placeholder-img" style={{ aspectRatio: '4/3' }}>
                   <span>[ photo ]</span>
