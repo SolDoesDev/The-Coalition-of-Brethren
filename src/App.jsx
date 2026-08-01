@@ -6,6 +6,7 @@ import Foundation from './components/Foundation'
 import About from './components/About'
 import Founder from './components/Founder'
 import Activities from './components/Activities'
+import WhatThisIs from './components/WhatThisIs'
 import Gallery from './components/Gallery'
 import Events from './components/Events'
 import Join from './components/Join'
@@ -21,7 +22,15 @@ export default function App() {
           <Route path="/foundation" element={<Foundation />} />
           <Route path="/about" element={<About />} />
           <Route path="/about/founder" element={<Founder />} />
-          <Route path="/activities" element={<Activities />} />
+          <Route
+            path="/activities"
+            element={
+              <>
+                <WhatThisIs />
+                <Activities />
+              </>
+            }
+          />
           <Route path="/gallery" element={<Gallery />} />
           <Route path="/gatherings" element={<Events />} />
           <Route
