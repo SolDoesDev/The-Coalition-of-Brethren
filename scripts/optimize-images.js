@@ -14,15 +14,27 @@ const IMAGES = [
   { input: 'IMG_0148.JPEG', output: 'IMG_0148.webp', width: 600,  quality: 75 }, // gallery
   { input: 'IMG_0516.JPEG', output: 'IMG_0516.webp', width: 600,  quality: 75 }, // gallery
   { input: 'IMG_0521.JPEG', output: 'IMG_0521.webp', width: 600,  quality: 75 }, // gallery
+  { input: 'about/YESH Dat ME.JPEG', output: 'about/founder.webp', width: 800, quality: 80, cropTop: 400 }, // founder portrait, trims blank wall above his head
 ]
 
 let total = { before: 0, after: 0 }
 
-for (const { input, output, width, quality } of IMAGES) {
+for (const { input, output, width, quality, cropTop } of IMAGES) {
   const inputPath  = path.join(imagesDir, input)
   const outputPath = path.join(imagesDir, output)
 
-  await sharp(inputPath)
+  let pipeline = sharp(inputPath).rotate()
+
+  if (cropTop) {
+    const meta = await sharp(inputPath).metadata()
+    // EXIF orientations 5-8 are 90°-rotated, so .rotate() swaps width/height at output time.
+    const swapped = meta.orientation >= 5 && meta.orientation <= 8
+    const fullWidth  = swapped ? meta.height : meta.width
+    const fullHeight = swapped ? meta.width  : meta.height
+    pipeline = pipeline.extract({ left: 0, top: cropTop, width: fullWidth, height: fullHeight - cropTop })
+  }
+
+  await pipeline
     .resize({ width, withoutEnlargement: true })
     .webp({ quality })
     .toFile(outputPath)
