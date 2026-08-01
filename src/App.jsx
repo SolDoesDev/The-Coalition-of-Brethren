@@ -3,6 +3,7 @@ import Layout from './components/Layout'
 import ScrollToTop from './components/ScrollToTop'
 import Hero from './components/Hero'
 import Foundation from './components/Foundation'
+import ChiefEnd from './components/ChiefEnd'
 import About from './components/About'
 import Founder from './components/Founder'
 import Activities from './components/Activities'
@@ -19,7 +20,15 @@ export default function App() {
       <Routes>
         <Route element={<Layout />}>
           <Route path="/" element={<Hero />} />
-          <Route path="/foundation" element={<Foundation />} />
+          <Route
+            path="/foundation"
+            element={
+              <>
+                <Foundation />
+                <ChiefEnd />
+              </>
+            }
+          />
           <Route path="/about" element={<About />} />
           <Route path="/about/founder" element={<Founder />} />
           <Route

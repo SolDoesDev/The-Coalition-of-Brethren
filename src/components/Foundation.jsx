@@ -16,8 +16,8 @@ export default function Foundation() {
           <rect x="3" y="8" width="16" height="3" fill="rgba(199,164,90,0.55)" />
         </svg>
         <p style={{ fontSize: 'clamp(17px,2vw,20px)', lineHeight: 1.8, color: '#B9C0A4', maxWidth: 640, margin: '30px auto 0' }}>
-          This is a ministry first. The fun is real and so is the faith behind it. Every hike, every game, 
-          every shared table is an open door to walk with Christ and to do it shoulder to shoulder with 
+          This is a ministry first. The fun is real and so is the faith behind it. Every hike, every game,
+          every shared table is an open door to walk with Christ and to do it shoulder to shoulder with
           brothers who want the same.
         </p>
       </div>

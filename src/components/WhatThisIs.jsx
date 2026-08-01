@@ -55,15 +55,6 @@ export default function WhatThisIs() {
             </div>
           ))}
         </div>
-
-        <blockquote style={{ borderLeft: '3px solid #A07D3D', paddingLeft: 'clamp(20px,3vw,28px)', maxWidth: 640, margin: 'clamp(56px,7vw,80px) auto 0' }}>
-          <p style={{ fontFamily: "'EB Garamond', serif", fontSize: 'clamp(21px,2.4vw,25px)', lineHeight: 1.5, color: '#232A1C', margin: 0 }}>
-            "Man's chief end is to glorify God — <em>and to enjoy Him forever.</em>"
-          </p>
-          <cite style={{ display: 'block', fontFamily: "'Cinzel', serif", fontStyle: 'normal', fontSize: 13, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#A07D3D', fontWeight: 600, marginTop: 16 }}>
-            Westminster Shorter Catechism, Q. 1 · 1647
-          </cite>
-        </blockquote>
       </div>
     </section>
   )
