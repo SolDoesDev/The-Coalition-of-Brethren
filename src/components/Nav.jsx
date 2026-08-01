@@ -1,10 +1,12 @@
 import { useState, useEffect } from 'react'
+import { Link, NavLink } from 'react-router-dom'
 
 const NAV_LINKS = [
-  { label: 'Foundation', href: '#foundation' },
-  { label: 'Our Story', href: '#about' },
-  { label: 'What We Do', href: '#activities' },
-  { label: 'Gatherings', href: '#events' },
+  { label: 'Foundation', to: '/foundation' },
+  { label: 'Our Story', to: '/about' },
+  { label: 'What We Do', to: '/activities' },
+  { label: 'Gallery', to: '/gallery' },
+  { label: 'Gatherings', to: '/gatherings' },
 ]
 
 export default function Nav() {
@@ -20,10 +22,12 @@ export default function Nav() {
 
   const close = () => setNavOpen(false)
 
+  const linkClass = ({ isActive }) => `nav-link${isActive ? ' nav-link-active' : ''}`
+
   return (
     <header style={{ position: 'sticky', top: 0, zIndex: 50, background: 'rgba(236,228,210,0.92)', backdropFilter: 'blur(8px)', borderBottom: '1px solid rgba(35,42,28,0.14)' }}>
       <div style={{ maxWidth: 1180, margin: '0 auto', padding: '16px 26px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', position: 'relative' }}>
-        <a href="#hero" style={{ display: 'flex', alignItems: 'center', gap: 11 }}>
+        <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: 11 }}>
           <svg width="16" height="22" viewBox="0 0 16 22" aria-hidden="true">
             <rect x="6.5" y="0" width="3" height="22" fill="#A07D3D" />
             <rect x="1.5" y="5" width="13" height="3" fill="#A07D3D" />
@@ -31,13 +35,13 @@ export default function Nav() {
           <span style={{ fontFamily: "'Cinzel', serif", fontWeight: 600, fontSize: 15, letterSpacing: '0.13em', color: '#232A1C', textTransform: 'uppercase' }}>
             Coalition of Brethren
           </span>
-        </a>
+        </Link>
 
         <nav className="desktop-nav" style={{ display: 'flex', gap: 30, alignItems: 'center' }}>
           {NAV_LINKS.map(l => (
-            <a key={l.href} href={l.href} className="nav-link">{l.label}</a>
+            <NavLink key={l.to} to={l.to} className={linkClass}>{l.label}</NavLink>
           ))}
-          <a href="#join" className="btn-join-nav">Join Us</a>
+          <Link to="/join" className="btn-join-nav">Join Us</Link>
         </nav>
 
         <button
@@ -50,9 +54,9 @@ export default function Nav() {
 
         <div className={`mobile-nav-overlay${navOpen ? ' open' : ''}`}>
           {NAV_LINKS.map(l => (
-            <a key={l.href} href={l.href} className="nav-link" onClick={close}>{l.label}</a>
+            <NavLink key={l.to} to={l.to} className={linkClass} onClick={close}>{l.label}</NavLink>
           ))}
-          <a href="#join" className="btn-join-nav" onClick={close}>Join Us</a>
+          <Link to="/join" className="btn-join-nav" onClick={close}>Join Us</Link>
         </div>
       </div>
     </header>

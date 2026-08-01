@@ -1,8 +1,9 @@
+import { Link } from 'react-router-dom'
 import heroImg from '../assets/images/IMG_0520.webp'
 
 export default function Hero() {
   return (
-    <section id="hero" style={{ background: '#ECE4D2', padding: 'clamp(72px,11vw,140px) 26px clamp(40px,6vw,70px)' }}>
+    <section style={{ background: '#ECE4D2', padding: 'clamp(72px,11vw,140px) 26px clamp(40px,6vw,70px)' }}>
       <div style={{ maxWidth: 880, margin: '0 auto', display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center' }}>
         <svg width="22" height="30" viewBox="0 0 22 30" aria-hidden="true" style={{ marginBottom: 26 }}>
           <rect x="9.5" y="0" width="3" height="30" fill="#A07D3D" />
@@ -24,8 +25,8 @@ export default function Hero() {
           faith and sharpen one another.
         </p>
         <div className="hero-ctas" style={{ display: 'flex', flexWrap: 'wrap', gap: 14, justifyContent: 'center', marginTop: 38 }}>
-          <a href="#join" className="btn-primary">Join the Brethren</a>
-          <a href="#activities" className="btn-outline">See What We Do</a>
+          <Link to="/join" className="btn-primary">Join the Brethren</Link>
+          <Link to="/activities" className="btn-outline">See What We Do</Link>
         </div>
       </div>
       <div style={{ maxWidth: 600, margin: 'clamp(48px,7vw,84px) auto 0', borderRadius: 3, overflow: 'hidden', border: '1px solid rgba(35,42,28,0.12)' }}>

@@ -26,6 +26,7 @@ textarea { resize: vertical; }
   transition: color 0.2s;
 }
 .nav-link:hover { color: #A07D3D; }
+.nav-link-active { color: #A07D3D; }
 
 /* Buttons */
 .btn-primary {

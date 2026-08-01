@@ -1,9 +1,12 @@
+import { Link } from 'react-router-dom'
+
 const NAV_LINKS = [
-  { label: 'Foundation', href: '#foundation' },
-  { label: 'Our Story', href: '#about' },
-  { label: 'What We Do', href: '#activities' },
-  { label: 'Gatherings', href: '#events' },
-  { label: 'Join', href: '#join' },
+  { label: 'Foundation', to: '/foundation' },
+  { label: 'Our Story', to: '/about' },
+  { label: 'What We Do', to: '/activities' },
+  { label: 'Gallery', to: '/gallery' },
+  { label: 'Gatherings', to: '/gatherings' },
+  { label: 'Join', to: '/join' },
 ]
 
 export default function Footer() {
@@ -27,7 +30,7 @@ export default function Footer() {
           </div>
           <nav style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
             {NAV_LINKS.map(l => (
-              <a key={l.href} href={l.href} className="footer-nav-link">{l.label}</a>
+              <Link key={l.to} to={l.to} className="footer-nav-link">{l.label}</Link>
             ))}
           </nav>
         </div>

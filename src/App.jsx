@@ -1,4 +1,6 @@
-import Nav from './components/Nav'
+import { HashRouter, Routes, Route } from 'react-router-dom'
+import Layout from './components/Layout'
+import ScrollToTop from './components/ScrollToTop'
 import Hero from './components/Hero'
 import Foundation from './components/Foundation'
 import About from './components/About'
@@ -7,23 +9,30 @@ import Gallery from './components/Gallery'
 import Events from './components/Events'
 import Join from './components/Join'
 import Newsletter from './components/Newsletter'
-import Footer from './components/Footer'
-import BackToTop from './components/BackToTop'
 
 export default function App() {
   return (
-    <div style={{ overflowX: 'hidden' }}>
-      <Nav />
-      <Hero />
-      <Foundation />
-      <About />
-      <Activities />
-      <Gallery />
-      <Events />
-      <Join />
-      <Newsletter />
-      <Footer />
-      <BackToTop />
-    </div>
+    <HashRouter>
+      <ScrollToTop />
+      <Routes>
+        <Route element={<Layout />}>
+          <Route path="/" element={<Hero />} />
+          <Route path="/foundation" element={<Foundation />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/activities" element={<Activities />} />
+          <Route path="/gallery" element={<Gallery />} />
+          <Route path="/gatherings" element={<Events />} />
+          <Route
+            path="/join"
+            element={
+              <>
+                <Join />
+                <Newsletter />
+              </>
+            }
+          />
+        </Route>
+      </Routes>
+    </HashRouter>
   )
 }
