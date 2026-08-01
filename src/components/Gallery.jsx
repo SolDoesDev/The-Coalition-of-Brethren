@@ -1,8 +1,8 @@
-import img0136 from '../assets/images/IMG_0136.webp'
-import img0139 from '../assets/images/IMG_0139.webp'
-import img0148 from '../assets/images/IMG_0148.webp'
-import img0516 from '../assets/images/IMG_0516.webp'
-import img0521 from '../assets/images/IMG_0521.webp'
+import img0136 from '../assets/images/gallery/IMG_0136.webp'
+import img0139 from '../assets/images/gallery/IMG_0139.webp'
+import img0148 from '../assets/images/gallery/IMG_0148.webp'
+import img0516 from '../assets/images/gallery/IMG_0516.webp'
+import img0521 from '../assets/images/gallery/IMG_0521.webp'
 
 const SHOTS = [
   { label: 'Winter hike, the crew', img: img0136, fit: 'contain' },

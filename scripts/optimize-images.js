@@ -7,14 +7,14 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const imagesDir = path.join(__dirname, '../src/assets/images')
 
 const IMAGES = [
-  { input: 'IMG_0520.JPEG', output: 'IMG_0520.webp', width: 1400, quality: 80 }, // hero
-  { input: 'IMG_0143.JPEG', output: 'IMG_0143.webp', width: 800,  quality: 80 }, // about portrait
-  { input: 'IMG_0136.JPEG', output: 'IMG_0136.webp', width: 600,  quality: 75 }, // gallery
-  { input: 'IMG_0139.JPEG', output: 'IMG_0139.webp', width: 600,  quality: 75 }, // gallery
-  { input: 'IMG_0148.JPEG', output: 'IMG_0148.webp', width: 600,  quality: 75 }, // gallery
-  { input: 'IMG_0516.JPEG', output: 'IMG_0516.webp', width: 600,  quality: 75 }, // gallery
-  { input: 'IMG_0521.JPEG', output: 'IMG_0521.webp', width: 600,  quality: 75 }, // gallery
-  { input: 'about/YESH Dat ME.JPEG', output: 'about/founder.webp', width: 800, quality: 80, cropTop: 400 }, // founder portrait, trims blank wall above his head
+  { input: 'about/IMG_0520.JPEG', output: 'about/IMG_0520.webp', width: 1400, quality: 80 }, // our story
+  { input: 'about/IMG_0143.JPEG', output: 'about/IMG_0143.webp', width: 800,  quality: 80 }, // our story (unused legacy portrait)
+  { input: 'gallery/IMG_0136.JPEG', output: 'gallery/IMG_0136.webp', width: 600, quality: 75 }, // gallery
+  { input: 'gallery/IMG_0139.JPEG', output: 'gallery/IMG_0139.webp', width: 600, quality: 75 }, // gallery
+  { input: 'gallery/IMG_0148.JPEG', output: 'gallery/IMG_0148.webp', width: 600, quality: 75 }, // gallery
+  { input: 'gallery/IMG_0516.JPEG', output: 'gallery/IMG_0516.webp', width: 600, quality: 75 }, // gallery
+  { input: 'gallery/IMG_0521.JPEG', output: 'gallery/IMG_0521.webp', width: 600, quality: 75 }, // gallery
+  { input: 'founder/YESH Dat ME.JPEG', output: 'founder/founder.webp', width: 800, quality: 80, cropTop: 400 }, // founder portrait, trims blank wall above his head
 ]
 
 let total = { before: 0, after: 0 }

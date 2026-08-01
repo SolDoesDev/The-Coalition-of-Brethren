@@ -1,4 +1,4 @@
-import founderImg from '../assets/images/about/founder.webp'
+import founderImg from '../assets/images/founder/founder.webp'
 
 export default function Founder() {
   return (
