@@ -260,7 +260,7 @@ textarea { resize: vertical; }
   font-size: 12px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #A9B095;
+  color: #FFFFFF;
   transition: color 0.2s;
 }
 .footer-nav-link:hover { color: #C7A45A; }
