@@ -15,14 +15,20 @@ export default function Founder() {
             Lawrence Douglas
           </h2>
           <p style={{ fontSize: 19, lineHeight: 1.8, color: '#54503D', margin: '0 0 18px' }}>
-            Lawrence started The Coalition of Brethren with a simple hunch: most men don't need
-            another program, they need a standing invitation. What began as a handful of guys meeting
-            for a Saturday hike turned into a weekly rhythm of trails, tables, and open Bibles.
+            I started The Coalition of Brethren on a hunch: most men don't need another program.
+            They need a standing invitation.
+          </p>
+          <p style={{ fontSize: 19, lineHeight: 1.8, color: '#54503D', margin: '0 0 18px' }}>
+            So that's what this is. No gatherings yet — just a date I'm going to pick, a trail I'm
+            going to walk, and an open text thread. If you come, you'll find me there, because right
+            now I'm the only one who's committed to it.
+          </p>
+          <p style={{ fontSize: 19, lineHeight: 1.8, color: '#54503D', margin: '0 0 18px' }}>
+            [Your church, your work, your family — one line. Then two or three sentences on the season
+            that made you want this.]
           </p>
           <p style={{ fontSize: 19, lineHeight: 1.8, color: '#54503D', margin: 0 }}>
-            He still shows up to nearly every gathering, same as day one. Ask him why, and he'll tell
-            you it was never really his idea to begin with. He just opened the door and never stopped
-            walking after he crossed to the other side.
+            It was never really my idea anyway. I just opened a door and started walking.
           </p>
         </div>
       </div>
