@@ -1,16 +1,24 @@
-import { useState, useEffect } from 'react'
-import { Link, NavLink } from 'react-router-dom'
+import { useState, useEffect, useRef } from 'react'
+import { Link, NavLink, useLocation } from 'react-router-dom'
+
+const ABOUT_LINKS = [
+  { label: 'The Founder', to: '/about/founder' },
+  { label: 'Our Story', to: '/about' },
+  { label: 'What We Do', to: '/activities' },
+]
 
 const NAV_LINKS = [
   { label: 'Foundation', to: '/foundation' },
-  { label: 'Our Story', to: '/about' },
-  { label: 'What We Do', to: '/activities' },
   { label: 'Gallery', to: '/gallery' },
   { label: 'Gatherings', to: '/gatherings' },
 ]
 
 export default function Nav() {
   const [navOpen, setNavOpen] = useState(false)
+  const [aboutOpen, setAboutOpen] = useState(false)
+  const aboutRef = useRef(null)
+  const location = useLocation()
+  const aboutActive = ABOUT_LINKS.some(l => l.to === location.pathname)
 
   useEffect(() => {
     const handleResize = () => {
@@ -19,6 +27,19 @@ export default function Nav() {
     window.addEventListener('resize', handleResize)
     return () => window.removeEventListener('resize', handleResize)
   }, [])
+
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (aboutRef.current && !aboutRef.current.contains(e.target)) setAboutOpen(false)
+    }
+    document.addEventListener('mousedown', handleClickOutside)
+    return () => document.removeEventListener('mousedown', handleClickOutside)
+  }, [])
+
+  useEffect(() => {
+    setAboutOpen(false)
+    setNavOpen(false)
+  }, [location.pathname])
 
   const close = () => setNavOpen(false)
 
@@ -38,9 +59,41 @@ export default function Nav() {
         </Link>
 
         <nav className="desktop-nav" style={{ display: 'flex', gap: 30, alignItems: 'center' }}>
-          {NAV_LINKS.map(l => (
-            <NavLink key={l.to} to={l.to} className={linkClass}>{l.label}</NavLink>
-          ))}
+          <NavLink to="/foundation" className={linkClass}>Foundation</NavLink>
+
+          <div
+            className="nav-dropdown"
+            ref={aboutRef}
+            onMouseEnter={() => setAboutOpen(true)}
+            onMouseLeave={() => setAboutOpen(false)}
+          >
+            <button
+              type="button"
+              className={`nav-link nav-dropdown-trigger${aboutActive ? ' nav-link-active' : ''}`}
+              aria-haspopup="true"
+              aria-expanded={aboutOpen}
+              onClick={() => setAboutOpen(o => !o)}
+            >
+              About
+            </button>
+            {aboutOpen && (
+              <div className="nav-dropdown-menu">
+                {ABOUT_LINKS.map(l => (
+                  <NavLink
+                    key={l.to}
+                    to={l.to}
+                    end
+                    className={({ isActive }) => `nav-dropdown-item${isActive ? ' nav-dropdown-item-active' : ''}`}
+                  >
+                    {l.label}
+                  </NavLink>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <NavLink to="/gallery" className={linkClass}>Gallery</NavLink>
+          <NavLink to="/gatherings" className={linkClass}>Gatherings</NavLink>
           <Link to="/join" className="btn-join-nav">Join Us</Link>
         </nav>
 
@@ -53,9 +106,17 @@ export default function Nav() {
         </button>
 
         <div className={`mobile-nav-overlay${navOpen ? ' open' : ''}`}>
-          {NAV_LINKS.map(l => (
-            <NavLink key={l.to} to={l.to} className={linkClass} onClick={close}>{l.label}</NavLink>
-          ))}
+          <NavLink to="/foundation" className={linkClass} onClick={close}>Foundation</NavLink>
+
+          <div className="mobile-nav-group">
+            <div className="mobile-nav-group-label">About</div>
+            {ABOUT_LINKS.map(l => (
+              <NavLink key={l.to} to={l.to} end className={linkClass} onClick={close}>{l.label}</NavLink>
+            ))}
+          </div>
+
+          <NavLink to="/gallery" className={linkClass} onClick={close}>Gallery</NavLink>
+          <NavLink to="/gatherings" className={linkClass} onClick={close}>Gatherings</NavLink>
           <Link to="/join" className="btn-join-nav" onClick={close}>Join Us</Link>
         </div>
       </div>

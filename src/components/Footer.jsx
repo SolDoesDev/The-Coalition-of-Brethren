@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 
 const NAV_LINKS = [
   { label: 'Foundation', to: '/foundation' },
+  { label: 'The Founder', to: '/about/founder' },
   { label: 'Our Story', to: '/about' },
   { label: 'What We Do', to: '/activities' },
   { label: 'Gallery', to: '/gallery' },

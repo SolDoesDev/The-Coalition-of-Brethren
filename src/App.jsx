@@ -4,6 +4,7 @@ import ScrollToTop from './components/ScrollToTop'
 import Hero from './components/Hero'
 import Foundation from './components/Foundation'
 import About from './components/About'
+import Founder from './components/Founder'
 import Activities from './components/Activities'
 import Gallery from './components/Gallery'
 import Events from './components/Events'
@@ -19,6 +20,7 @@ export default function App() {
           <Route path="/" element={<Hero />} />
           <Route path="/foundation" element={<Foundation />} />
           <Route path="/about" element={<About />} />
+          <Route path="/about/founder" element={<Founder />} />
           <Route path="/activities" element={<Activities />} />
           <Route path="/gallery" element={<Gallery />} />
           <Route path="/gatherings" element={<Events />} />
